@@ -198,9 +198,9 @@ def read_key(state, key):
     if state["status"] == STATUS_PLAYING:
         # 進行方向は左(-1)か右(+1)の二択。
         # 連打しても旋回は強くならない。
-        if key == curses.KEY_LEFT:
+        if key in (curses.KEY_LEFT, ord("a"), ord("A")):
             state["direction"] = -1
-        elif key == curses.KEY_RIGHT:
+        elif key in (curses.KEY_RIGHT, ord("d"), ord("D")):
             state["direction"] = 1
     return None
 
@@ -260,7 +260,7 @@ def draw_game(screen, state):
     else:
         message = "Avoid trees (A), collect coins (@), stars (+), and cliffs (*)!"
     draw_line(screen, rows - 3, message, curses.A_BOLD)
-    draw_line(screen, rows - 2, "LEFT/RIGHT: switch turn | SPACE: start/pause | R: restart | Q: quit")
+    draw_line(screen, rows - 2, "A/LEFT: left | D/RIGHT: right | SPACE: start/pause | R: restart | Q: quit")
     screen.refresh()
 
 
