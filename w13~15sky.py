@@ -105,7 +105,7 @@ def create_course_row(state, rng, with_tree=True):
     star = None
     if with_tree and rng.random() < 0.12:
         star = rng.randint(left + 3, right - 3)
-        if star == tree:
+        if star == tree or star == coin:
             star = None
 
     return {"left": left, "right": right, "tree": tree, "coin": coin, "star": star}
